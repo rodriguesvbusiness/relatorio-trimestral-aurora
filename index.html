@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora Piscinas — Instagram Insights 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#0A3047; --pd:#061E2E; --sk:#6A9BB5; --wa:#5BB5A2;
+  --mi:#7ECAB8; --pe:#EDE8DC; --sa:#C4A882; --or:#E8652A;
+  --wh:#F5F3EF; --dk:#1C1C1C;
+  --serif:'EB Garamond',Georgia,serif;
+  --sans:'Barlow',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--wh);color:var(--dk);overflow-x:hidden}
+
+/* ── HERO ─────────────────────────────── */
+.hero{background:var(--pd);padding:52px 24px 40px;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:-50px;right:-30px;width:180px;height:180px;border:1px solid rgba(255,255,255,0.05);border-radius:50%;pointer-events:none}
+
+.hero-eyebrow{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--wa);font-weight:600;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.hero-eyebrow::before{content:'';width:22px;height:1px;background:var(--or);flex-shrink:0}
+
+.hero-title{font-family:var(--serif);font-size:clamp(52px,15vw,80px);color:#fff;font-weight:400;line-height:0.93;letter-spacing:-1.5px;margin-bottom:28px}
+.hero-title em{font-style:italic;color:var(--wa)}
+
+.hero-period{padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);margin-bottom:32px}
+.hero-period-label{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:8px}
+.hero-period-dates{font-family:var(--serif);font-size:20px;color:rgba(255,255,255,0.75);font-style:italic}
+.hero-period-sub{font-size:10px;color:rgba(255,255,255,0.2);letter-spacing:1px;margin-top:4px}
+
+/* KPIs no hero – sempre visíveis */
+.hero-kpis{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.hkpi{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);padding:20px 16px;position:relative;overflow:hidden}
+.hkpi.feat{grid-column:span 2;background:rgba(91,181,162,0.08);border-color:rgba(91,181,162,0.18)}
+.hkpi-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.3);margin-bottom:8px;font-weight:500}
+.hkpi-num{font-family:var(--serif);font-size:clamp(36px,9vw,52px);color:#fff;font-weight:400;line-height:1}
+.hkpi.feat .hkpi-num{font-size:clamp(44px,11vw,64px);color:var(--mi)}
+.hkpi-delta{font-size:11px;font-weight:600;margin-top:6px;letter-spacing:0.5px}
+.pos{color:var(--wa)}.neg{color:var(--or)}.neu{color:var(--sk)}
+.hkpi-ghost{position:absolute;bottom:-8px;right:6px;font-family:var(--serif);font-size:64px;color:rgba(255,255,255,0.03);line-height:1;pointer-events:none}
+
+/* ── SEÇÃO GENÉRICA ───────────────────── */
+.sec-intro{padding:48px 24px 32px;border-bottom:1px solid rgba(10,48,71,0.1)}
+.sec-hl{font-family:var(--serif);font-size:clamp(28px,8vw,40px);color:var(--p);font-weight:400;line-height:1.1;margin-bottom:6px}
+.sec-hl em{font-style:italic;color:var(--wa)}
+.sec-tag{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--or);font-weight:600}
+
+/* ── BARRAS ───────────────────────────── */
+.chart-wrap{padding:32px 24px;background:var(--wh)}
+.chart-wrap.pearl{background:var(--pe)}
+.panel-label{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--or);font-weight:600;margin-bottom:20px}
+
+.bar-row{display:flex;flex-direction:column;gap:18px;margin-bottom:28px}
+.bar-item{display:flex;align-items:center;gap:10px}
+.bar-name{font-size:12px;color:rgba(28,28,28,0.55);width:58px;flex-shrink:0}
+.bar-track{flex:1;height:5px;background:rgba(10,48,71,0.08);overflow:hidden}
+.bar-fill{height:100%;width:0;transition:width 1.4s cubic-bezier(0.16,1,0.3,1)}
+.bar-val{font-family:var(--serif);font-size:18px;color:var(--p);width:48px;text-align:right;flex-shrink:0}
+.bar-note{font-size:12px;color:rgba(28,28,28,0.4);line-height:1.7;padding-top:18px;border-top:1px solid rgba(10,48,71,0.08);font-style:italic;font-family:var(--serif)}
+
+/* ── DONUT ────────────────────────────── */
+.donut-wrap{display:flex;align-items:center;gap:24px;margin-bottom:28px}
+.donut-legend{flex:1;display:flex;flex-direction:column;gap:14px}
+.donut-leg-item{display:flex;align-items:center;gap:8px}
+.donut-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.donut-leg-label{font-size:12px;color:rgba(28,28,28,0.55)}
+.donut-leg-val{font-family:var(--serif);font-size:20px;color:var(--p);margin-left:auto}
+
+/* ── TOP POSTS ────────────────────────── */
+.posts-wrap{padding:0 24px 40px;background:rgba(10,48,71,0.03)}
+.post-list{display:flex;flex-direction:column;gap:2px;background:rgba(10,48,71,0.08)}
+
+.post-card{background:var(--wh);padding:24px 20px;display:flex;gap:16px;align-items:flex-start;position:relative;overflow:hidden}
+.post-card:first-child{background:var(--p)}
+.post-card:first-child .post-rank-badge{background:var(--or);color:#fff}
+.post-card:first-child .post-date{color:var(--wa)}
+.post-card:first-child .post-desc{color:rgba(255,255,255,0.78)}
+.post-card:first-child .post-views{color:#fff}
+.post-card:first-child .post-views-label{color:rgba(255,255,255,0.3)}
+.post-card:first-child .post-bar-track{background:rgba(255,255,255,0.08)}
+.post-card:first-child .post-bar-fill{background:var(--wa)}
+
+.post-rank-area{display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:48px}
+.post-rank-badge{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;font-weight:600;padding:3px 8px;background:var(--p);color:#fff;display:inline-block;white-space:nowrap}
+.post-rank-num-big{font-family:var(--serif);font-size:48px;color:rgba(10,48,71,0.07);line-height:1;margin-top:4px}
+.post-card:first-child .post-rank-num-big{color:rgba(255,255,255,0.06)}
+
+.post-content{flex:1;min-width:0}
+.post-date{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--or);font-weight:500;margin-bottom:6px}
+.post-desc{font-family:var(--serif);font-size:15px;color:var(--p);font-style:italic;line-height:1.4;margin-bottom:16px}
+
+.post-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.post-views{font-family:var(--serif);font-size:40px;color:var(--p);line-height:1}
+.post-views-label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(28,28,28,0.3);font-weight:500}
+.post-bar-track{height:2px;background:rgba(10,48,71,0.07);flex:1;overflow:hidden;align-self:center}
+.post-bar-fill{height:100%;background:var(--wa);width:0;transition:width 1.4s cubic-bezier(0.16,1,0.3,1)}
+
+/* ── INSIGHTS ─────────────────────────── */
+.insights-wrap{padding:0 24px 48px}
+.insights-list{display:flex;flex-direction:column;gap:2px;background:rgba(10,48,71,0.08)}
+
+.insight-card{padding:28px 24px;position:relative;overflow:hidden}
+.insight-card.light{background:var(--wh)}
+.insight-card.pearl{background:var(--pe)}
+.insight-card.dark{background:var(--pd)}
+.insight-card.mid{background:var(--p)}
+
+.insight-stat{font-size:9px;letter-spacing:2.5px;text-transform:uppercase;font-weight:600;margin-bottom:12px;display:block}
+.c-wa{color:var(--wa)}.c-or{color:var(--or)}.c-sk{color:var(--sk)}.c-sa{color:var(--sa)}.c-mi{color:var(--mi)}.c-lt{color:rgba(255,255,255,0.4)}
+
+.insight-title{font-family:var(--serif);font-size:18px;line-height:1.25;margin-bottom:8px}
+.insight-card.light .insight-title,.insight-card.pearl .insight-title{color:var(--p)}
+.insight-card.dark .insight-title,.insight-card.mid .insight-title{color:#fff}
+
+.insight-body{font-size:13px;line-height:1.75}
+.insight-card.light .insight-body,.insight-card.pearl .insight-body{color:rgba(28,28,28,0.52)}
+.insight-card.dark .insight-body,.insight-card.mid .insight-body{color:rgba(255,255,255,0.42)}
+
+.insight-ghost{position:absolute;bottom:-10px;right:8px;font-family:var(--serif);font-size:80px;line-height:1;opacity:0.04;pointer-events:none}
+.insight-card.light .insight-ghost,.insight-card.pearl .insight-ghost{color:var(--p)}
+.insight-card.dark .insight-ghost,.insight-card.mid .insight-ghost{color:#fff}
+
+/* ── CONCLUSÃO ────────────────────────── */
+.estrat-wrap{background:var(--p);padding:52px 24px;position:relative;overflow:hidden}
+.estrat-wrap::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border:1px solid rgba(255,255,255,0.05);border-radius:50%;pointer-events:none}
+
+.estrat-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--wa);font-weight:600;margin-bottom:20px}
+.estrat-quote{font-family:var(--serif);font-size:clamp(22px,6vw,36px);color:#fff;font-weight:400;line-height:1.25;margin-bottom:40px}
+.estrat-quote em{font-style:italic;color:var(--mi)}
+
+.estrat-points{border-top:1px solid rgba(255,255,255,0.08)}
+.estrat-point{padding:24px 0;border-bottom:1px solid rgba(255,255,255,0.08)}
+.estrat-point:last-child{border-bottom:none}
+.estrat-point-label{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--or);font-weight:600;margin-bottom:8px}
+.estrat-point-text{font-size:14px;color:rgba(255,255,255,0.55);line-height:1.75}
+
+/* ── FOOTER ───────────────────────────── */
+footer{background:var(--pd);padding:28px 24px;display:flex;align-items:center;justify-content:space-between}
+.foot-brand{font-family:var(--serif);font-size:18px;color:rgba(255,255,255,0.55)}
+.foot-meta{font-size:9px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.2);text-align:right;line-height:1.8}
+
+/* ── GAPS ─────────────────────────────── */
+.gap{height:48px}
+.gap-sm{height:24px}
+
+/* ── FADE IN ──────────────────────────── */
+.fi{opacity:0;transform:translateY(16px);transition:opacity 0.65s ease,transform 0.65s ease}
+.fi.on{opacity:1;transform:none}
+
+/* ── TABLET / DESKTOP ─────────────────── */
+@media(min-width:600px){
+  .hero{padding:72px 48px 56px}
+  .hero-kpis{grid-template-columns:repeat(3,1fr)}
+  .hkpi.feat{grid-column:span 3}
+  .sec-intro{padding:60px 48px 40px;display:flex;align-items:flex-end;justify-content:space-between}
+  .chart-wrap{padding:40px 48px}
+  .posts-wrap{padding:0 48px 48px}
+  .post-list{display:grid;grid-template-columns:1fr 1fr}
+  .insights-wrap{padding:0 48px 64px}
+  .insights-list{display:grid;grid-template-columns:1fr 1fr}
+  .estrat-wrap{padding:64px 48px}
+  .estrat-points{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .estrat-point{padding:28px 32px 28px 0;border-bottom:none;border-right:1px solid rgba(255,255,255,0.08)}
+  .estrat-point:last-child{border-right:none;padding-left:32px;padding-right:0}
+  .estrat-point:nth-child(2){padding-left:32px}
+  footer{padding:32px 48px}
+}
+@media(min-width:900px){
+  .hero-kpis{grid-template-columns:1fr 1fr}
+  .hkpi.feat{grid-column:span 2}
+  .post-list{grid-template-columns:repeat(4,1fr)}
+  .insights-list{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero">
+  <div class="hero-eyebrow">Instagram Analytics · Relatório de Performance</div>
+  <h1 class="hero-title">Aurora<br><em>Insights</em></h1>
+  <div class="hero-period">
+    <div class="hero-period-label">Período analisado</div>
+    <div class="hero-period-dates">27 jan — 26 abr · 2026</div>
+    <div class="hero-period-sub">Últimos 90 dias</div>
+  </div>
+  <div class="hero-kpis">
+    <div class="hkpi feat">
+      <div class="hkpi-label">Visualizações totais</div>
+      <div class="hkpi-num">1.336</div>
+      <div class="hkpi-delta neu">90 dias · todos os formatos</div>
+      <div class="hkpi-ghost">V</div>
+    </div>
+    <div class="hkpi">
+      <div class="hkpi-label">Contas alcançadas</div>
+      <div class="hkpi-num">138</div>
+      <div class="hkpi-delta pos">+626,3%</div>
+      <div class="hkpi-ghost">A</div>
+    </div>
+    <div class="hkpi">
+      <div class="hkpi-label">Visitas ao perfil</div>
+      <div class="hkpi-num">47</div>
+      <div class="hkpi-delta neg">−27,7%</div>
+      <div class="hkpi-ghost">P</div>
+    </div>
+    <div class="hkpi">
+      <div class="hkpi-label">Atividade do perfil</div>
+      <div class="hkpi-num">49</div>
+      <div class="hkpi-delta neg">−25,8%</div>
+      <div class="hkpi-ghost">E</div>
+    </div>
+    <div class="hkpi">
+      <div class="hkpi-label">Toques em links</div>
+      <div class="hkpi-num">2</div>
+      <div class="hkpi-delta pos">+100%</div>
+      <div class="hkpi-ghost">L</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ DISTRIBUIÇÃO ══════════════ -->
+<div class="sec-intro fi">
+  <h2 class="sec-hl">Distribuição<br><em>por formato</em></h2>
+  <div class="sec-tag">Visualizações · 90 dias</div>
+</div>
+
+<div class="chart-wrap fi">
+  <div class="panel-label">Views por tipo de conteúdo</div>
+  <div class="bar-row">
+    <div class="bar-item">
+      <span class="bar-name">Posts</span>
+      <div class="bar-track"><div class="bar-fill" data-w="60.3" style="background:var(--p)"></div></div>
+      <span class="bar-val">60,3%</span>
+    </div>
+    <div class="bar-item">
+      <span class="bar-name">Stories</span>
+      <div class="bar-track"><div class="bar-fill" data-w="35.7" style="background:var(--wa)"></div></div>
+      <span class="bar-val">35,7%</span>
+    </div>
+    <div class="bar-item">
+      <span class="bar-name">Reels</span>
+      <div class="bar-track"><div class="bar-fill" data-w="4" style="background:var(--sa)"></div></div>
+      <span class="bar-val">4,0%</span>
+    </div>
+  </div>
+  <p class="bar-note">Posts estáticos dominam — confirmando que a estratégia editorial está performando. Reels praticamente inexplorados representam o maior potencial do próximo ciclo.</p>
+</div>
+
+<div class="chart-wrap pearl fi">
+  <div class="panel-label">Origem das visualizações</div>
+  <div class="donut-wrap">
+    <svg width="120" height="120" viewBox="0 0 130 130" role="img" aria-label="78% seguidores, 22% não seguidores" style="flex-shrink:0">
+      <circle cx="65" cy="65" r="48" fill="none" stroke="rgba(10,48,71,0.1)" stroke-width="16"/>
+      <circle cx="65" cy="65" r="48" fill="none" stroke="#0A3047" stroke-width="16"
+        stroke-dasharray="236 302" stroke-dashoffset="75" stroke-linecap="butt" transform="rotate(-90 65 65)"/>
+      <circle cx="65" cy="65" r="48" fill="none" stroke="#6A9BB5" stroke-width="16"
+        stroke-dasharray="65 302" stroke-dashoffset="-161" stroke-linecap="butt" transform="rotate(-90 65 65)"/>
+      <text x="65" y="60" text-anchor="middle" font-family="EB Garamond,serif" font-size="19" fill="#0A3047">78%</text>
+      <text x="65" y="75" text-anchor="middle" font-family="Barlow,sans-serif" font-size="8" fill="rgba(10,48,71,0.4)" letter-spacing="1.5">SEGUID.</text>
+    </svg>
+    <div class="donut-legend">
+      <div class="donut-leg-item">
+        <div class="donut-dot" style="background:var(--p)"></div>
+        <span class="donut-leg-label">Seguidores</span>
+        <span class="donut-leg-val">78,3%</span>
+      </div>
+      <div class="donut-leg-item">
+        <div class="donut-dot" style="background:var(--sk)"></div>
+        <span class="donut-leg-label">Não seguidores</span>
+        <span class="donut-leg-val">21,7%</span>
+      </div>
+    </div>
+  </div>
+  <p class="bar-note" style="color:rgba(28,28,28,0.45)">Base fiel engajada. 1 em cada 5 visualizações vem de fora — sinal de alcance orgânico crescendo.</p>
+</div>
+
+<div class="gap"></div>
+
+<!-- ══════════════ TOP POSTS ══════════════ -->
+<div class="sec-intro fi">
+  <h2 class="sec-hl">Melhores<br><em>conteúdos</em></h2>
+  <div class="sec-tag">Top 4 · por visualizações</div>
+</div>
+
+<div class="posts-wrap">
+  <div class="post-list fi">
+
+    <div class="post-card">
+      <div class="post-rank-area">
+        <div class="post-rank-badge" style="background:var(--or)">Nº 1</div>
+        <div class="post-rank-num-big">1</div>
+      </div>
+      <div class="post-content">
+        <div class="post-date">12 de Março</div>
+        <div class="post-desc">Projeto entregue — portfólio e prova social</div>
+        <div class="post-bottom">
+          <div>
+            <div class="post-views">117</div>
+            <div class="post-views-label">visualizações</div>
+          </div>
+          <div class="post-bar-track"><div class="post-bar-fill" data-w="100"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-rank-area">
+        <div class="post-rank-badge">Nº 2</div>
+        <div class="post-rank-num-big">2</div>
+      </div>
+      <div class="post-content">
+        <div class="post-date">10 de Março</div>
+        <div class="post-desc">Conheça o novo site da Aurora — institucional</div>
+        <div class="post-bottom">
+          <div>
+            <div class="post-views">106</div>
+            <div class="post-views-label">visualizações</div>
+          </div>
+          <div class="post-bar-track"><div class="post-bar-fill" data-w="90.6"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-rank-area">
+        <div class="post-rank-badge">Nº 3</div>
+        <div class="post-rank-num-big">3</div>
+      </div>
+      <div class="post-content">
+        <div class="post-date">4 de Fevereiro</div>
+        <div class="post-desc">"No verão, conforto não é luxo." — posicionamento</div>
+        <div class="post-bottom">
+          <div>
+            <div class="post-views">60</div>
+            <div class="post-views-label">visualizações</div>
+          </div>
+          <div class="post-bar-track"><div class="post-bar-fill" data-w="51.3"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="post-rank-area">
+        <div class="post-rank-badge">Nº 4</div>
+        <div class="post-rank-num-big">4</div>
+      </div>
+      <div class="post-content">
+        <div class="post-date">12 de Março</div>
+        <div class="post-desc">Mais um projeto Aurora entregue — prova social</div>
+        <div class="post-bottom">
+          <div>
+            <div class="post-views">59</div>
+            <div class="post-views-label">visualizações</div>
+          </div>
+          <div class="post-bar-track"><div class="post-bar-fill" data-w="50.4"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="gap"></div>
+
+<!-- ══════════════ INSIGHTS ══════════════ -->
+<div class="sec-intro fi">
+  <h2 class="sec-hl">Leitura<br><em>estratégica</em></h2>
+  <div class="sec-tag">6 pontos de atenção</div>
+</div>
+
+<div class="insights-wrap">
+  <div class="insights-list fi">
+
+    <div class="insight-card dark">
+      <span class="insight-stat c-mi">+626,3% alcance</span>
+      <div class="insight-title">Alcance em aceleração expressiva</div>
+      <div class="insight-body">Contas alcançadas cresceram mais de 6× vs. período anterior. A marca está saindo da bolha dos seguidores e entrando no radar de novos públicos.</div>
+      <div class="insight-ghost">A</div>
+    </div>
+
+    <div class="insight-card pearl">
+      <span class="insight-stat c-or">Sinal claro</span>
+      <div class="insight-title">Prova social performa melhor</div>
+      <div class="insight-body">Os 2 posts de maior alcance são de projeto entregue. Conteúdo real supera conteúdo conceitual em visualizações — dado importante para o próximo ciclo.</div>
+      <div class="insight-ghost">P</div>
+    </div>
+
+    <div class="insight-card light">
+      <span class="insight-stat c-sk">Potencial</span>
+      <div class="insight-title">Reels praticamente inexplorados</div>
+      <div class="insight-body">Apenas 4% das views vêm de Reels — o formato com maior potencial de distribuição orgânica. Ativar esse canal pode mudar o patamar de alcance.</div>
+      <div class="insight-ghost">R</div>
+    </div>
+
+    <div class="insight-card light">
+      <span class="insight-stat c-or">Atenção</span>
+      <div class="insight-title">Visitas ao perfil caindo</div>
+      <div class="insight-body">−27,7% em visitas ao perfil. Views crescem, mas a conversão em visita não acompanha. Bio e CTA merecem revisão para capturar melhor quem chega.</div>
+      <div class="insight-ghost">V</div>
+    </div>
+
+    <div class="insight-card mid">
+      <span class="insight-stat c-lt">35,7% stories</span>
+      <div class="insight-title">Stories com presença relevante</div>
+      <div class="insight-body">Mais de um terço das visualizações vêm de Stories — base engajada que acompanha o dia a dia da marca. Canal de fidelização funcionando.</div>
+      <div class="insight-ghost">S</div>
+    </div>
+
+    <div class="insight-card pearl">
+      <span class="insight-stat c-sa">Março</span>
+      <div class="insight-title">Março foi o pico do trimestre</div>
+      <div class="insight-body">3 dos 4 melhores posts são de março. Consistência de publicação gerou os melhores resultados — frequência tem impacto direto na performance.</div>
+      <div class="insight-ghost">M</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ CONCLUSÃO ══════════════ -->
+<div class="estrat-wrap">
+  <div class="estrat-label">Conclusão estratégica · próximos passos</div>
+  <p class="estrat-quote">
+    A Aurora cresce onde investe.<br>
+    <em>O próximo ciclo precisa de mais prova, mais vídeo e CTA mais claro.</em>
+  </p>
+  <div class="estrat-points">
+    <div class="estrat-point">
+      <div class="estrat-point-label">Prioridade 1</div>
+      <div class="estrat-point-text">Aumentar frequência de posts de prova social — projetos entregues, depoimentos reais, bastidores de obra. Esse formato domina o alcance.</div>
+    </div>
+    <div class="estrat-point">
+      <div class="estrat-point-label">Prioridade 2</div>
+      <div class="estrat-point-text">Ativar Reels com roteiros curtos e conceituais. Com 4% de share atual, qualquer investimento nesse formato gera retorno expressivo em alcance.</div>
+    </div>
+    <div class="estrat-point">
+      <div class="estrat-point-label">Prioridade 3</div>
+      <div class="estrat-point-text">Revisar bio e CTA para converter visitas em leads. A queda de −27,7% indica que o conteúdo chega, mas a jornada até o contato ainda tem atrito.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-brand">Aurora Piscinas</div>
+  <div class="foot-meta">Instagram Analytics<br>Jan – Abr · 2026</div>
+</footer>
+
+<script>
+// ── barras animadas ─────────────────────────────────────
+function runBars() {
+  document.querySelectorAll('[data-w]').forEach(el => {
+    el.style.width = el.dataset.w + '%';
+  });
+}
+
+// ── scroll reveal ───────────────────────────────────────
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('on');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.06 });
+
+document.querySelectorAll('.fi').forEach(el => io.observe(el));
+
+// barras: dispara no load + scroll
+window.addEventListener('load', () => setTimeout(runBars, 200));
+document.addEventListener('scroll', runBars, { once: true, passive: true });
+</script>
+</body>
+</html>
